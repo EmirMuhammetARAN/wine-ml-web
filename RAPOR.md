@@ -70,5 +70,5 @@ Eğitim aşamasında (`train_model.py`), aynı eğitim/test bölünmesi üzerind
 ## 5. Canlı Demo ve Kaynak Kod
 
 - **GitHub Kaynak Kodu:** https://github.com/EmirMuhammetARAN/wine-ml-web
-- **Canlı Web Uygulaması (Demo):** `https://wine-ml-web.onrender.com` *(Render üzerinden yayınlandığında oluşan adresi buraya yazınız. Not: Ücretsiz planda 15 dakika işlem yapılmazsa uyku moduna geçtiği için ilk açılış 20–30 saniye sürebilir.)*
+- **Canlı Web Uygulaması (Demo):** https://wine-ml-web.onrender.com/ *(Not: Render ücretsiz planında 15 dakika işlem yapılmazsa uyku moduna geçtiği için ilk açılış 20–30 saniye sürebilir.)*
 

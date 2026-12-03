@@ -1,5 +1,7 @@
 # Şarap Kültivarı Sınıflandırma Web Uygulaması
 
+**Canlı Demo:** https://wine-ml-web.onrender.com/
+
 Bu proje, UCI Wine Recognition (`scikit-learn` `load_wine`) veri seti üzerinde eğitilmiş bir makine öğrenmesi modelini **Flask** kullanarak interaktif bir web uygulamasına dönüştürür.
 
 ## Özellikler
