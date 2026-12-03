@@ -1,0 +1,287 @@
+{
+  "dataset_name": "UCI Wine Recognition Dataset (scikit-learn load_wine)",
+  "n_samples": 178,
+  "n_train": 142,
+  "n_test": 36,
+  "n_features": 13,
+  "selected_model": "SVC",
+  "cv_results": {
+    "LogisticRegression": {
+      "cv_mean_accuracy": 0.9791,
+      "cv_std": 0.0277
+    },
+    "RandomForest": {
+      "cv_mean_accuracy": 0.9791,
+      "cv_std": 0.0277
+    },
+    "SVC": {
+      "cv_mean_accuracy": 0.9862,
+      "cv_std": 0.0169
+    }
+  },
+  "test_accuracy": 0.9722,
+  "classification_report": {
+    "class_0": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "class_1": {
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1-score": 0.9655172413793104,
+      "support": 14.0
+    },
+    "class_2": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 10.0
+    },
+    "accuracy": 0.9722222222222222,
+    "macro avg": {
+      "precision": 0.9777777777777779,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9709618874773139,
+      "support": 36.0
+    },
+    "weighted avg": {
+      "precision": 0.974074074074074,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9719701552732407,
+      "support": 36.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      14,
+      0
+    ],
+    [
+      0,
+      1,
+      9
+    ]
+  ],
+  "target_names": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ],
+  "class_descriptions": {
+    "class_0": {
+      "display_name": "Kültivar 1 (Barolo / Sınıf 0)",
+      "short_name": "Sınıf 0",
+      "description": "Yüksek alkol, prolin ve flavanoid içeriğine sahip İtalyan şarap kültivarı."
+    },
+    "class_1": {
+      "display_name": "Kültivar 2 (Grignolino / Sınıf 1)",
+      "short_name": "Sınıf 1",
+      "description": "Daha düşük alkol ve renk yoğunluğuna sahip dengeli şarap kültivarı."
+    },
+    "class_2": {
+      "display_name": "Kültivar 3 (Barbera / Sınıf 2)",
+      "short_name": "Sınıf 2",
+      "description": "Yüksek malik asit ve yüksek renk yoğunluğu ile öne çıkan şarap kültivarı."
+    }
+  },
+  "features": [
+    {
+      "name": "alcohol",
+      "label": "Alkol Oranı (Alcohol)",
+      "unit": "% vol",
+      "description": "Şaraptaki etil alkol yüzdesi",
+      "dataset_min": 11.03,
+      "dataset_max": 14.83,
+      "dataset_mean": 13.001,
+      "min_allowed": 5.0,
+      "max_allowed": 25.0
+    },
+    {
+      "name": "malic_acid",
+      "label": "Malik Asit (Malic Acid)",
+      "unit": "g/L",
+      "description": "Malik asit konsantrasyonu",
+      "dataset_min": 0.74,
+      "dataset_max": 5.8,
+      "dataset_mean": 2.336,
+      "min_allowed": 0.0,
+      "max_allowed": 15.0
+    },
+    {
+      "name": "ash",
+      "label": "Kül Miktarı (Ash)",
+      "unit": "g/L",
+      "description": "Toplam mineral kül içeriği",
+      "dataset_min": 1.36,
+      "dataset_max": 3.23,
+      "dataset_mean": 2.367,
+      "min_allowed": 0.5,
+      "max_allowed": 6.0
+    },
+    {
+      "name": "alcalinity_of_ash",
+      "label": "Kül Alkalinitesi (Alcalinity of Ash)",
+      "unit": "mEq/L",
+      "description": "Külün alkalinite derecesi",
+      "dataset_min": 10.6,
+      "dataset_max": 30.0,
+      "dataset_mean": 19.495,
+      "min_allowed": 5.0,
+      "max_allowed": 45.0
+    },
+    {
+      "name": "magnesium",
+      "label": "Magnezyum (Magnesium)",
+      "unit": "mg/L",
+      "description": "Magnezyum mineral konsantrasyonu",
+      "dataset_min": 70.0,
+      "dataset_max": 162.0,
+      "dataset_mean": 99.742,
+      "min_allowed": 40.0,
+      "max_allowed": 250.0
+    },
+    {
+      "name": "total_phenols",
+      "label": "Toplam Fenoller (Total Phenols)",
+      "unit": "g/L",
+      "description": "Toplam fenolik bileşik miktarı",
+      "dataset_min": 0.98,
+      "dataset_max": 3.88,
+      "dataset_mean": 2.295,
+      "min_allowed": 0.1,
+      "max_allowed": 8.0
+    },
+    {
+      "name": "flavanoids",
+      "label": "Flavanoidler (Flavanoids)",
+      "unit": "g/L",
+      "description": "Flavanoid fenol konsantrasyonu",
+      "dataset_min": 0.34,
+      "dataset_max": 5.08,
+      "dataset_mean": 2.029,
+      "min_allowed": 0.0,
+      "max_allowed": 10.0
+    },
+    {
+      "name": "nonflavanoid_phenols",
+      "label": "Flavanoid Olmayan Fenoller",
+      "unit": "g/L",
+      "description": "Flavanoid dışı fenolik bileşikler",
+      "dataset_min": 0.13,
+      "dataset_max": 0.66,
+      "dataset_mean": 0.362,
+      "min_allowed": 0.0,
+      "max_allowed": 2.0
+    },
+    {
+      "name": "proanthocyanins",
+      "label": "Proantosiyaninler (Proanthocyanins)",
+      "unit": "g/L",
+      "description": "Tanen öncülü proantosiyanin miktarı",
+      "dataset_min": 0.41,
+      "dataset_max": 3.58,
+      "dataset_mean": 1.591,
+      "min_allowed": 0.0,
+      "max_allowed": 8.0
+    },
+    {
+      "name": "color_intensity",
+      "label": "Renk Yoğunluğu (Color Intensity)",
+      "unit": "abs",
+      "description": "Spektrofotometrik renk yoğunluğu",
+      "dataset_min": 1.28,
+      "dataset_max": 13.0,
+      "dataset_mean": 5.058,
+      "min_allowed": 0.5,
+      "max_allowed": 20.0
+    },
+    {
+      "name": "hue",
+      "label": "Renk Tonu (Hue)",
+      "unit": "oran",
+      "description": "Renk tonu oranı",
+      "dataset_min": 0.48,
+      "dataset_max": 1.71,
+      "dataset_mean": 0.957,
+      "min_allowed": 0.1,
+      "max_allowed": 3.0
+    },
+    {
+      "name": "od280/od315_of_diluted_wines",
+      "label": "OD280/OD315 Oranı",
+      "unit": "oran",
+      "description": "Seyreltilmiş şarapta protein/fenol absorbans oranı",
+      "dataset_min": 1.27,
+      "dataset_max": 4.0,
+      "dataset_mean": 2.612,
+      "min_allowed": 0.5,
+      "max_allowed": 6.0
+    },
+    {
+      "name": "proline",
+      "label": "Prolin (Proline)",
+      "unit": "mg/L",
+      "description": "Prolin amino asidi konsantrasyonu",
+      "dataset_min": 278.0,
+      "dataset_max": 1680.0,
+      "dataset_mean": 746.893,
+      "min_allowed": 150.0,
+      "max_allowed": 2500.0
+    }
+  ],
+  "sample_examples": {
+    "class_0": {
+      "alcohol": 14.1,
+      "malic_acid": 2.16,
+      "ash": 2.3,
+      "alcalinity_of_ash": 18.0,
+      "magnesium": 105.0,
+      "total_phenols": 2.95,
+      "flavanoids": 3.32,
+      "nonflavanoid_phenols": 0.22,
+      "proanthocyanins": 2.38,
+      "color_intensity": 5.75,
+      "hue": 1.25,
+      "od280/od315_of_diluted_wines": 3.17,
+      "proline": 1510.0
+    },
+    "class_1": {
+      "alcohol": 11.56,
+      "malic_acid": 2.05,
+      "ash": 3.23,
+      "alcalinity_of_ash": 28.5,
+      "magnesium": 119.0,
+      "total_phenols": 3.18,
+      "flavanoids": 5.08,
+      "nonflavanoid_phenols": 0.47,
+      "proanthocyanins": 1.87,
+      "color_intensity": 6.0,
+      "hue": 0.93,
+      "od280/od315_of_diluted_wines": 3.69,
+      "proline": 465.0
+    },
+    "class_2": {
+      "alcohol": 12.51,
+      "malic_acid": 1.24,
+      "ash": 2.25,
+      "alcalinity_of_ash": 17.5,
+      "magnesium": 85.0,
+      "total_phenols": 2.0,
+      "flavanoids": 0.58,
+      "nonflavanoid_phenols": 0.6,
+      "proanthocyanins": 1.25,
+      "color_intensity": 5.45,
+      "hue": 0.75,
+      "od280/od315_of_diluted_wines": 1.51,
+      "proline": 650.0
+    }
+  }
+}

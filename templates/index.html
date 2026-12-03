@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şarap Kültivarı Sınıflandırma | Makine Öğrenmesi Web Uygulaması</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-badge">Flask + scikit-learn ML Deployment</div>
+            <h1>Şarap Kültivarı Sınıflandırma Sistemi</h1>
+            <p class="subtitle">
+                UCI Wine Recognition veri seti üzerinde eğitilmiş
+                <strong>{{ metadata.selected_model }}</strong> modeli ile 13 kimyasal özelliğe göre
+                şarap sınıfı tahmini ve olasılık analizi.
+            </p>
+            <div class="metrics-strip">
+                <div class="metric-chip">
+                    <span class="metric-label">Veri Seti</span>
+                    <span class="metric-value">{{ metadata.n_samples }} örnek / {{ metadata.n_features }} özellik</span>
+                </div>
+                <div class="metric-chip">
+                    <span class="metric-label">5-Katlı CV Doğruluğu</span>
+                    <span class="metric-value">%{{ "%.2f"|format(metadata.cv_results[metadata.selected_model].cv_mean_accuracy * 100) }}</span>
+                </div>
+                <div class="metric-chip">
+                    <span class="metric-label">Test Doğruluğu</span>
+                    <span class="metric-value">%{{ "%.2f"|format(metadata.test_accuracy * 100) }}</span>
+                </div>
+            </div>
+        </header>
+
+        {% if general_error %}
+        <div class="alert alert-error" role="alert">
+            <strong>Doğrulama Hatası:</strong> {{ general_error }}
+        </div>
+        {% endif %}
+
+        {% if prediction %}
+        <section class="result-card" aria-live="polite">
+            <div class="result-header">
+                <div>
+                    <span class="result-eyebrow">Tahmin Edilen Sınıf</span>
+                    <h2>{{ prediction.predicted_class_name }}</h2>
+                    <p class="result-desc">{{ prediction.predicted_class_description }}</p>
+                </div>
+                <div class="confidence-badge">
+                    <span class="confidence-num">%{{ "%.2f"|format(prediction.confidence_percent) }}</span>
+                    <span class="confidence-label">Güven Skoru</span>
+                </div>
+            </div>
+
+            <div class="prob-list">
+                <h3>Sınıf Olasılık Dağılımı</h3>
+                {% for item in prediction.probabilities %}
+                <div class="prob-row {% if item.is_predicted %}prob-row-active{% endif %}">
+                    <div class="prob-meta">
+                        <span class="prob-name">{{ item.display_name }}</span>
+                        <span class="prob-pct">%{{ "%.2f"|format(item.probability_percent) }}</span>
+                    </div>
+                    <div class="prob-bar-bg">
+                        <div class="prob-bar-fill" style="width: {{ item.probability_percent }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <main class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Kimyasal Özellik Girişi (13 Özellik)</h2>
+                    <p class="card-sub">
+                        Tüm alanları doldurun veya test etmek için aşağıdaki örnek profillerden birini yükleyin.
+                    </p>
+                </div>
+                <div class="quick-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_0')">Örnek: Sınıf 0</button>
+                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_1')">Örnek: Sınıf 1</button>
+                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_2')">Örnek: Sınıf 2</button>
+                    <button type="button" class="btn btn-ghost" onclick="clearForm()">Temizle</button>
+                </div>
+            </div>
+
+            <form method="POST" action="/" id="predict-form" novalidate>
+                <div class="form-grid">
+                    {% for feat in metadata.features %}
+                    {% set val = form_values.get(feat.name, '') %}
+                    {% set err = field_errors.get(feat.name) %}
+                    <div class="form-group {% if err %}has-error{% endif %}">
+                        <label for="{{ feat.name }}">
+                            {{ feat.label }}
+                            <span class="unit-tag">{{ feat.unit }}</span>
+                        </label>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="{{ feat.name }}"
+                            name="{{ feat.name }}"
+                            value="{{ val }}"
+                            placeholder="Örn: {{ feat.dataset_mean }}"
+                            autocomplete="off"
+                        >
+                        <div class="field-hint">
+                            {{ feat.description }} &middot; Aralık: {{ feat.min_allowed }} – {{ feat.max_allowed }} {{ feat.unit }}
+                        </div>
+                        {% if err %}
+                        <div class="field-error">{{ err }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary">Tahmin Et</button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>
+                Veri Seti: {{ metadata.dataset_name }} &middot;
+                Model: {{ metadata.selected_model }} (StandardScaler + RBF SVC)
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const SAMPLE_EXAMPLES = {{ metadata.sample_examples | tojson }};
+
+        function fillExample(classKey) {
+            const sample = SAMPLE_EXAMPLES[classKey];
+            if (!sample) return;
+            for (const [key, value] of Object.entries(sample)) {
+                const input = document.getElementById(key);
+                if (input) {
+                    input.value = value;
+                }
+            }
+        }
+
+        function clearForm() {
+            const form = document.getElementById("predict-form");
+            if (!form) return;
+            const inputs = form.querySelectorAll("input[type='text']");
+            inputs.forEach((inp) => {
+                inp.value = "";
+            });
+        }
+    </script>
+</body>
+</html>
