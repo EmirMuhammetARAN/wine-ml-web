@@ -3,129 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Şarap Kültivarı Sınıflandırma | Makine Öğrenmesi Web Uygulaması</title>
+    <title>WineAI · Şarap Kültivarı Sınıflandırma</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <header class="hero">
-            <div class="hero-badge">Flask + scikit-learn ML Deployment</div>
-            <h1>Şarap Kültivarı Sınıflandırma Sistemi</h1>
-            <p class="subtitle">
-                UCI Wine Recognition veri seti üzerinde eğitilmiş
-                <strong>{{ metadata.selected_model }}</strong> modeli ile 13 kimyasal özelliğe göre
-                şarap sınıfı tahmini ve olasılık analizi.
-            </p>
-            <div class="metrics-strip">
-                <div class="metric-chip">
-                    <span class="metric-label">Veri Seti</span>
-                    <span class="metric-value">{{ metadata.n_samples }} örnek / {{ metadata.n_features }} özellik</span>
+    <div class="app-shell">
+        <!-- Kompakt Üst Bar -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">🍷</div>
+                <div>
+                    <h1>Şarap Kültivarı Sınıflandırma</h1>
+                    <p>UCI Wine Recognition · {{ metadata.selected_model }} (StandardScaler + RBF)</p>
                 </div>
-                <div class="metric-chip">
-                    <span class="metric-label">5-Katlı CV Doğruluğu</span>
-                    <span class="metric-value">%{{ "%.2f"|format(metadata.cv_results[metadata.selected_model].cv_mean_accuracy * 100) }}</span>
+            </div>
+            <div class="kpi-strip">
+                <div class="kpi">
+                    <span class="kpi-label">Veri Seti</span>
+                    <span class="kpi-val">{{ metadata.n_samples }} / {{ metadata.n_features }} özellik</span>
                 </div>
-                <div class="metric-chip">
-                    <span class="metric-label">Test Doğruluğu</span>
-                    <span class="metric-value">%{{ "%.2f"|format(metadata.test_accuracy * 100) }}</span>
+                <div class="kpi">
+                    <span class="kpi-label">5-Katlı CV</span>
+                    <span class="kpi-val kpi-accent">%{{ "%.2f"|format(metadata.cv_results[metadata.selected_model].cv_mean_accuracy * 100) }}</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-label">Test Doğruluğu</span>
+                    <span class="kpi-val kpi-accent">%{{ "%.2f"|format(metadata.test_accuracy * 100) }}</span>
                 </div>
             </div>
         </header>
 
-        {% if general_error %}
-        <div class="alert alert-error" role="alert">
-            <strong>Doğrulama Hatası:</strong> {{ general_error }}
-        </div>
-        {% endif %}
-
-        {% if prediction %}
-        <section class="result-card" aria-live="polite">
-            <div class="result-header">
-                <div>
-                    <span class="result-eyebrow">Tahmin Edilen Sınıf</span>
-                    <h2>{{ prediction.predicted_class_name }}</h2>
-                    <p class="result-desc">{{ prediction.predicted_class_description }}</p>
-                </div>
-                <div class="confidence-badge">
-                    <span class="confidence-num">%{{ "%.2f"|format(prediction.confidence_percent) }}</span>
-                    <span class="confidence-label">Güven Skoru</span>
-                </div>
-            </div>
-
-            <div class="prob-list">
-                <h3>Sınıf Olasılık Dağılımı</h3>
-                {% for item in prediction.probabilities %}
-                <div class="prob-row {% if item.is_predicted %}prob-row-active{% endif %}">
-                    <div class="prob-meta">
-                        <span class="prob-name">{{ item.display_name }}</span>
-                        <span class="prob-pct">%{{ "%.2f"|format(item.probability_percent) }}</span>
+        <!-- Ana 2 Sütunlu Tek Ekran Paneli -->
+        <main class="dashboard">
+            <!-- Sol Panel: 13 Özellik Girişi -->
+            <section class="panel input-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Kimyasal Analiz Girdileri</h2>
+                        <span class="panel-sub">13 özelliği girin veya hızlı test için örnek seçin</span>
                     </div>
-                    <div class="prob-bar-bg">
-                        <div class="prob-bar-fill" style="width: {{ item.probability_percent }}%;"></div>
+                    <div class="toolbar">
+                        <button type="button" class="chip-btn" onclick="fillExample('class_0')">Örnek: Sınıf 0</button>
+                        <button type="button" class="chip-btn" onclick="fillExample('class_1')">Örnek: Sınıf 1</button>
+                        <button type="button" class="chip-btn" onclick="fillExample('class_2')">Örnek: Sınıf 2</button>
+                        <button type="button" class="chip-btn chip-ghost" onclick="clearForm()">Temizle</button>
                     </div>
                 </div>
-                {% endfor %}
-            </div>
-        </section>
-        {% endif %}
 
-        <main class="card">
-            <div class="card-header">
-                <div>
-                    <h2>Kimyasal Özellik Girişi (13 Özellik)</h2>
-                    <p class="card-sub">
-                        Tüm alanları doldurun veya test etmek için aşağıdaki örnek profillerden birini yükleyin.
-                    </p>
+                {% if general_error %}
+                <div class="alert-banner" role="alert">
+                    <strong>Doğrulama Hatası:</strong> {{ general_error }}
                 </div>
-                <div class="quick-actions">
-                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_0')">Örnek: Sınıf 0</button>
-                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_1')">Örnek: Sınıf 1</button>
-                    <button type="button" class="btn btn-secondary" onclick="fillExample('class_2')">Örnek: Sınıf 2</button>
-                    <button type="button" class="btn btn-ghost" onclick="clearForm()">Temizle</button>
-                </div>
-            </div>
+                {% endif %}
 
-            <form method="POST" action="/" id="predict-form" novalidate>
-                <div class="form-grid">
-                    {% for feat in metadata.features %}
-                    {% set val = form_values.get(feat.name, '') %}
-                    {% set err = field_errors.get(feat.name) %}
-                    <div class="form-group {% if err %}has-error{% endif %}">
-                        <label for="{{ feat.name }}">
-                            {{ feat.label }}
-                            <span class="unit-tag">{{ feat.unit }}</span>
-                        </label>
-                        <input
-                            type="text"
-                            inputmode="decimal"
-                            id="{{ feat.name }}"
-                            name="{{ feat.name }}"
-                            value="{{ val }}"
-                            placeholder="Örn: {{ feat.dataset_mean }}"
-                            autocomplete="off"
-                        >
-                        <div class="field-hint">
-                            {{ feat.description }} &middot; Aralık: {{ feat.min_allowed }} – {{ feat.max_allowed }} {{ feat.unit }}
+                <form method="POST" action="/" id="predict-form" novalidate>
+                    <div class="fields-grid">
+                        {% for feat in metadata.features %}
+                        {% set val = form_values.get(feat.name, '') %}
+                        {% set err = field_errors.get(feat.name) %}
+                        <div class="field-box {% if err %}is-invalid{% endif %}" title="{{ feat.description }}">
+                            <div class="field-top">
+                                <label for="{{ feat.name }}">{{ feat.label.split(' (')[0] }}</label>
+                                <span class="unit">{{ feat.unit }}</span>
+                            </div>
+                            <input
+                                type="text"
+                                inputmode="decimal"
+                                id="{{ feat.name }}"
+                                name="{{ feat.name }}"
+                                value="{{ val }}"
+                                placeholder="{{ feat.min_allowed }} – {{ feat.max_allowed }}"
+                                autocomplete="off"
+                            >
+                            {% if err %}
+                            <span class="err-msg">{{ err }}</span>
+                            {% endif %}
                         </div>
-                        {% if err %}
-                        <div class="field-error">{{ err }}</div>
-                        {% endif %}
+                        {% endfor %}
+
+                        <!-- 13. özellikten kalan 2 sütunluk boşluğa Tahmin Et butonu -->
+                        <div class="submit-slot">
+                            <button type="submit" class="btn-predict">
+                                <span>Tahmin Et</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
                     </div>
-                    {% endfor %}
+                </form>
+            </section>
+
+            <!-- Sağ Panel: Sonuç & Olasılık Dağılımı -->
+            <aside class="panel result-panel" aria-live="polite">
+                {% if prediction %}
+                <div class="result-top">
+                    <span class="status-pill">Tahmin Edilen Sınıf</span>
+                    <div class="score-row">
+                        <div>
+                            <h2 class="pred-title">{{ prediction.predicted_class_name }}</h2>
+                            <p class="pred-desc">{{ prediction.predicted_class_description }}</p>
+                        </div>
+                        <div class="confidence-box">
+                            <span class="conf-value">%{{ "%.2f"|format(prediction.confidence_percent) }}</span>
+                            <span class="conf-label">Güven</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-footer">
-                    <button type="submit" class="btn btn-primary">Tahmin Et</button>
+                <div class="prob-section">
+                    <h3>Sınıf Olasılık Dağılımı</h3>
+                    <div class="prob-stack">
+                        {% for item in prediction.probabilities %}
+                        <div class="prob-item {% if item.is_predicted %}is-winner{% endif %}">
+                            <div class="prob-row-head">
+                                <span class="prob-label">{{ item.display_name }}</span>
+                                <span class="prob-num">%{{ "%.2f"|format(item.probability_percent) }}</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: {{ item.probability_percent }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
-            </form>
+
+                <div class="model-foot">
+                    <span>Model: <strong>{{ metadata.selected_model }}</strong></span>
+                    <span>API: <code>POST /api/predict</code></span>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h2>Tahmin Sonucu Bekleniyor</h2>
+                    <p>
+                        Soldaki 13 kimyasal özelliği doldurup <strong>Tahmin Et</strong> butonuna
+                        tıklayın veya üstteki <strong>Örnek</strong> butonlarından birini seçin.
+                    </p>
+                    <div class="empty-classes">
+                        <div class="mini-cls"><strong>Sınıf 0:</strong> Barolo (Yüksek alkol &amp; prolin)</div>
+                        <div class="mini-cls"><strong>Sınıf 1:</strong> Grignolino (Dengeli profil)</div>
+                        <div class="mini-cls"><strong>Sınıf 2:</strong> Barbera (Yüksek malik asit &amp; renk)</div>
+                    </div>
+                </div>
+                {% endif %}
+            </aside>
         </main>
-
-        <footer class="footer">
-            <p>
-                Veri Seti: {{ metadata.dataset_name }} &middot;
-                Model: {{ metadata.selected_model }} (StandardScaler + RBF SVC)
-            </p>
-        </footer>
     </div>
 
     <script>
@@ -136,17 +157,12 @@
             if (!sample) return;
             for (const [key, value] of Object.entries(sample)) {
                 const input = document.getElementById(key);
-                if (input) {
-                    input.value = value;
-                }
+                if (input) input.value = value;
             }
         }
 
         function clearForm() {
-            const form = document.getElementById("predict-form");
-            if (!form) return;
-            const inputs = form.querySelectorAll("input[type='text']");
-            inputs.forEach((inp) => {
+            document.querySelectorAll("#predict-form input[type='text']").forEach((inp) => {
                 inp.value = "";
             });
         }

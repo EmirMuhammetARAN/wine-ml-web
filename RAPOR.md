@@ -64,3 +64,11 @@ Eğitim aşamasında (`train_model.py`), aynı eğitim/test bölünmesi üzerind
   - Hem de harici istemcilerin kullanabileceği JSON tabanlı tahmin servisi (`POST /api/predict`) aynı uygulama içinde sunulabilmiştir.
 - **Girdi Doğrulama ve Hata Yönetimi:** Sunucu tarafında (`validate_and_parse_features`) her bir özellik için boş değer kontrolü, sayısal tür kontrolü (Türkçe virgül `,` normalizasyonu dahil), sonluluk kontrolü (`NaN`/`Inf` engelleme) ve kimyasal aralık kontrolü uygulanmıştır. Hatalı veya eksik girişlerde kullanıcıya hangi alanın neden geçersiz olduğunu açıklayan Türkçe hata mesajları gösterilmektedir.
 - **Otomatik Testler:** `unittest` tabanlı `test_app.py` ile tüm 3 sınıfın doğru tahmin edildiği, hatalı/eksik girdilerin yakalandığı ve API'nin HTTP 200/400 yanıtlarını doğru döndürdüğü doğrulanmıştır.
+
+---
+
+## 5. Canlı Demo ve Kaynak Kod
+
+- **GitHub Kaynak Kodu:** https://github.com/EmirMuhammetARAN/wine-ml-web
+- **Canlı Web Uygulaması (Demo):** `https://wine-ml-web.onrender.com` *(Render üzerinden yayınlandığında oluşan adresi buraya yazınız. Not: Ücretsiz planda 15 dakika işlem yapılmazsa uyku moduna geçtiği için ilk açılış 20–30 saniye sürebilir.)*
+
